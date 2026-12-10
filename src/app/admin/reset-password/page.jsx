@@ -2,6 +2,7 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
+import PasswordInput from '@/shared/components/ui/PasswordInput'
 
 export default function ResetPasswordPage() {
   const router = useRouter()
@@ -76,11 +77,11 @@ export default function ResetPasswordPage() {
               </div>
               <div>
                 <label className={labelCls}>New Password</label>
-                <input type="password" value={form.newPassword} onChange={e => setForm(p => ({ ...p, newPassword: e.target.value }))} required minLength={8} placeholder="Minimum 8 characters" className={inputCls} />
+                <PasswordInput value={form.newPassword} onChange={e => setForm(p => ({ ...p, newPassword: e.target.value }))} required minLength={8} placeholder="Minimum 8 characters" className={inputCls} />
               </div>
               <div>
                 <label className={labelCls}>Confirm Password</label>
-                <input type="password" value={form.confirmPassword} onChange={e => setForm(p => ({ ...p, confirmPassword: e.target.value }))} required placeholder="Repeat new password" className={inputCls} />
+                <PasswordInput value={form.confirmPassword} onChange={e => setForm(p => ({ ...p, confirmPassword: e.target.value }))} required placeholder="Repeat new password" className={inputCls} />
               </div>
               <button type="submit" disabled={status === 'saving'} className="w-full py-3 rounded-xl bg-gradient-to-r from-navy-900 via-navy-700 to-gold-500 text-white font-semibold text-sm hover:shadow-lg hover:shadow-gold-500/20 transition-all disabled:opacity-60">
                 {status === 'saving' ? 'Resetting…' : 'Reset Password'}

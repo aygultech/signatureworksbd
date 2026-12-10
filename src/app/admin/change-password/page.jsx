@@ -1,5 +1,6 @@
 'use client'
 import { useState } from 'react'
+import PasswordInput from '@/shared/components/ui/PasswordInput'
 
 export default function ChangePasswordPage() {
   const [form, setForm] = useState({ currentPassword: '', newPassword: '', confirmPassword: '' })
@@ -56,15 +57,15 @@ export default function ChangePasswordPage() {
       <form onSubmit={handleSubmit} className="bg-white rounded-xl border border-gray-200 p-6 space-y-5">
         <div>
           <label className={labelCls}>Current Password</label>
-          <input type="password" value={form.currentPassword} onChange={e => setForm(p => ({ ...p, currentPassword: e.target.value }))} required className={inputCls} placeholder="••••••••" />
+          <PasswordInput value={form.currentPassword} onChange={e => setForm(p => ({ ...p, currentPassword: e.target.value }))} required className={inputCls} placeholder="••••••••" />
         </div>
         <div>
           <label className={labelCls}>New Password</label>
-          <input type="password" value={form.newPassword} onChange={e => setForm(p => ({ ...p, newPassword: e.target.value }))} required minLength={8} className={inputCls} placeholder="Minimum 8 characters" />
+          <PasswordInput value={form.newPassword} onChange={e => setForm(p => ({ ...p, newPassword: e.target.value }))} required minLength={8} className={inputCls} placeholder="Minimum 8 characters" />
         </div>
         <div>
           <label className={labelCls}>Confirm New Password</label>
-          <input type="password" value={form.confirmPassword} onChange={e => setForm(p => ({ ...p, confirmPassword: e.target.value }))} required className={inputCls} placeholder="Repeat new password" />
+          <PasswordInput value={form.confirmPassword} onChange={e => setForm(p => ({ ...p, confirmPassword: e.target.value }))} required className={inputCls} placeholder="Repeat new password" />
         </div>
         <button type="submit" disabled={status === 'saving'} className="w-full py-2.5 rounded-xl bg-navy-900 text-white text-sm font-semibold hover:bg-navy-800 disabled:opacity-60 transition-colors">
           {status === 'saving' ? 'Updating…' : 'Update Password'}
