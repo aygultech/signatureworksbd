@@ -2,6 +2,7 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
+import PasswordInput from '@/shared/components/ui/PasswordInput'
 
 export default function AdminLoginPage() {
   const router = useRouter()
@@ -60,8 +61,7 @@ export default function AdminLoginPage() {
             </div>
             <div>
               <label className={labelCls}>Password</label>
-              <input
-                type="password"
+              <PasswordInput
                 value={form.password}
                 onChange={e => setForm(p => ({ ...p, password: e.target.value }))}
                 placeholder="••••••••"

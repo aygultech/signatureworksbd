@@ -1,5 +1,6 @@
 'use client'
 import { useState, useEffect } from 'react'
+import PasswordInput from '@/shared/components/ui/PasswordInput'
 
 const SECTION_LABELS = { contacts: 'Contacts', bookings: 'Bookings', portfolio: 'Portfolio', blog: 'Blog', settings: 'Full CMS', media: 'Media Library', users: 'User Management' }
 const ALL_SECTIONS = Object.keys(SECTION_LABELS)
@@ -167,7 +168,7 @@ export default function UsersPage() {
                 <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1.5">
                   {editing ? 'New Password (leave blank to keep)' : 'Password *'}
                 </label>
-                <input type="password" value={editing ? resetPassword : form.password}
+                <PasswordInput value={editing ? resetPassword : form.password}
                   onChange={e => editing ? setResetPassword(e.target.value) : setForm(p => ({ ...p, password: e.target.value }))}
                   required={!editing} minLength={8}
                   className="w-full px-3 py-2.5 text-sm border border-gray-200 rounded-xl focus:outline-none focus:border-gold-400" />
